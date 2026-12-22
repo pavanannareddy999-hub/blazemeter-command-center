@@ -1,0 +1,9 @@
+services:
+  bm-command-center:
+    build: .
+    ports: ["8000:8000"]
+    env_file: [.env]
+    volumes: ["bmdata:/data"]
+    restart: unless-stopped
+volumes:
+  bmdata:
