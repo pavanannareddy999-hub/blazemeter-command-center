@@ -6,6 +6,10 @@ A self-hosted dashboard for all your BlazeMeter executions: run counts and metri
 - **Frontend:** React + TypeScript + Vite + ECharts
 - All aggregation happens on the server; the browser is a thin client.
 
+![Overview](docs/img/overview.png)
+
+Project page: https://pavanannareddy999-hub.github.io/blazemeter-command-center/ (screenshots use demo data)
+
 ## Run it (Windows / macOS / Linux)
 
 Needs Python 3.11+ and Node 20+ (Node only for the one-time UI build; `frontend/dist` is already included).

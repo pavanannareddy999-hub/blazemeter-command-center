@@ -7,5 +7,4 @@ data/
 
 .pytest_cache/
 .vite/
-frontend/dist/
 *.enc

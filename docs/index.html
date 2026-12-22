@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlazeMeter Command Center</title>
+<meta name="description" content="Self-hosted BlazeMeter dashboard: project, scenario and tag analytics, SLA alerts, regressions, transaction trends and LoadRunner-style trend reports.">
+<style>
+  :root{--bg:#0e1013;--surf:#171a1f;--line:#262b33;--text:#e8eaed;--muted:#9aa3ad;--blue:#3b8cf0;--amber:#f5b324}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--blue)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header.hero{padding:72px 0 40px;border-bottom:1px solid var(--line);background:radial-gradient(900px 300px at 20% -10%,#1b2a44 0,transparent 70%)}
+  h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+  .lead{font-size:19px;color:var(--muted);max-width:720px;margin:0 0 26px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--text);text-decoration:none;font-weight:600}
+  .btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+  section{padding:48px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  figure{margin:0 0 34px}
+  figure img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--amber);border:1px solid #5a4410;border-radius:999px;padding:2px 10px;margin-bottom:14px}
+  pre{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:14px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  footer{padding:30px 0 60px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="tag">OPEN SOURCE · SELF-HOSTED</span>
+  <h1>BlazeMeter Command Center</h1>
+  <p class="lead">One dashboard for every BlazeMeter run: counts and metrics by project, scenario and tag, SLA alerts, regression detection, transaction-level trends and LoadRunner-style trend reports.</p>
+  <div class="btns">
+    <a class="btn p" href="https://github.com/pavanannareddy999-hub/blazemeter-command-center">View on GitHub</a>
+    <a class="btn" href="#run">Run it</a>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>What you get</h2>
+  <p class="sub">Built for people who live in BlazeMeter and want the whole picture in one place.</p>
+  <div class="grid">
+    <div class="card"><h3>Every area, one view</h3><p>Performance, Functional, Service Virtualization and API Monitoring, filtered by project, tag, outcome and any date range.</p></div>
+    <div class="card"><h3>SLA rules and alerts</h3><p>Rules on avg, p90, p95, p99, max, error % and throughput, per test or per tag, with email, Slack and Teams alerts.</p></div>
+    <div class="card"><h3>Regression detection</h3><p>Each test is compared with its own history, with noise floors so small blips do not raise alarms.</p></div>
+    <div class="card"><h3>Transaction trends</h3><p>Normal-range bands, "since which run?" change points, a heatmap, response vs load, error trends, stability and a watchlist.</p></div>
+    <div class="card"><h3>Trend reports</h3><p>Pick runs from one or two scenarios, set a baseline and compare them in six graph types, with a CSV export.</p></div>
+    <div class="card"><h3>Safe by default</h3><p>API keys are used read-only and stored encrypted only if you ask. TLS verification stays on. Optional password for the whole app.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>A look inside</h2>
+  <p class="sub">All screenshots use the built-in demo data, not a real account.</p>
+  <figure><img src="img/overview.png" alt="Overview with KPIs and the needs-attention panel" loading="lazy"><figcaption>Overview: KPIs against the previous period, and what needs attention right now.</figcaption></figure>
+  <figure><img src="img/regressions.png" alt="Regressions tab" loading="lazy"><figcaption>Regressions: tests that moved against their own history.</figcaption></figure>
+  <figure><img src="img/transactions.png" alt="Transaction trend" loading="lazy"><figcaption>Transaction trend: pick transactions, a metric and a tag, with the runs listed underneath.</figcaption></figure>
+  <figure><img src="img/heatmap.png" alt="Heatmap" loading="lazy"><figcaption>Heatmap: every transaction against every run, coloured by distance from normal.</figcaption></figure>
+  <figure><img src="img/trend-report.png" alt="Trend report" loading="lazy"><figcaption>Trend report: change against a baseline run, per transaction.</figcaption></figure>
+</div></section>
+
+<section id="run"><div class="wrap">
+  <h2>Run it</h2>
+  <p class="sub">Python 3.11+ and Node 20+. See the README for Docker and deployment.</p>
+  <pre><code>git clone https://github.com/pavanannareddy999-hub/blazemeter-command-center
+cd blazemeter-command-center
+
+# try it with built-in demo data
+cd backend &amp;&amp; python -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -r requirements.txt
+BM_DEMO=true python -m uvicorn app.main:get_app --factory --port 8000</code></pre>
+  <p class="sub">To connect your own account, create a BlazeMeter API key and enter its id and secret in the app's Connect dialog (or set <code>BM_KEY_ID</code> and <code>BM_KEY_SECRET</code>).</p>
+</div></section>
+
+<footer><div class="wrap">Stack: FastAPI, SQLite, React, TypeScript, ECharts. Not affiliated with BlazeMeter or Perforce.</div></footer>
+</body>
+</html>
